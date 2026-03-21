@@ -16,11 +16,7 @@
  */
 
 const readline = require('readline');
-
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout
-});
+let rl;
 
 /**
  * Addition operation
@@ -149,6 +145,13 @@ function calculate(num1, operator, num2) {
  * Main calculator interface
  */
 function runCalculator() {
+  if (!rl) {
+    rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout
+    });
+  }
+
   console.log('\n=================================');
   console.log('   Node.js CLI Calculator');
   console.log('=================================');

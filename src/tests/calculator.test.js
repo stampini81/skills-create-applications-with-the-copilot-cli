@@ -3,7 +3,16 @@
  * Tests all basic arithmetic operations and edge cases
  */
 
-const { add, subtract, multiply, divide, calculate } = require('../calculator.js');
+const {
+  add,
+  subtract,
+  multiply,
+  divide,
+  modulo,
+  power,
+  squareRoot,
+  calculate
+} = require('../calculator.js');
 
 describe('Calculator - Addition Tests', () => {
   test('adds 2 + 3 to equal 5 (from calc-basic-operations.png)', () => {
@@ -169,6 +178,45 @@ describe('Calculator - Division Tests', () => {
   });
 });
 
+describe('Calculator - Modulo Tests', () => {
+  test('calculates modulo for positive numbers', () => {
+    expect(modulo(10, 3)).toBe(1);
+    expect(modulo(20, 5)).toBe(0);
+  });
+
+  test('calculates modulo with negative numbers', () => {
+    expect(modulo(-10, 3)).toBe(-1);
+    expect(modulo(10, -3)).toBe(1);
+  });
+
+  test('handles modulo by zero error', () => {
+    expect(modulo(10, 0)).toBe('Error: Cannot perform modulo by zero');
+  });
+});
+
+describe('Calculator - Power Tests', () => {
+  test('raises number to exponent', () => {
+    expect(power(2, 3)).toBe(8);
+    expect(power(5, 0)).toBe(1);
+  });
+
+  test('handles negative exponents', () => {
+    expect(power(2, -2)).toBe(0.25);
+  });
+});
+
+describe('Calculator - Square Root Tests', () => {
+  test('calculates square root for non-negative numbers', () => {
+    expect(squareRoot(16)).toBe(4);
+    expect(squareRoot(0)).toBe(0);
+    expect(squareRoot(2)).toBeCloseTo(1.4142, 3);
+  });
+
+  test('handles square root of negative numbers', () => {
+    expect(squareRoot(-1)).toBe('Error: Cannot calculate square root of negative number');
+  });
+});
+
 describe('Calculator - calculate() Function Integration Tests', () => {
   describe('Addition with calculate()', () => {
     test('calculates 2 + 3 using calculate function', () => {
@@ -222,6 +270,26 @@ describe('Calculator - calculate() Function Integration Tests', () => {
     });
   });
 
+  describe('Advanced Operations with calculate()', () => {
+    test('calculates modulo', () => {
+      expect(calculate(10, '%', 3)).toBe(1);
+    });
+
+    test('calculates exponentiation with ^ and **', () => {
+      expect(calculate(2, '^', 3)).toBe(8);
+      expect(calculate(2, '**', 3)).toBe(8);
+    });
+
+    test('calculates square root with √ and sqrt', () => {
+      expect(calculate(16, '√', null)).toBe(4);
+      expect(calculate(25, 'sqrt', null)).toBe(5);
+    });
+
+    test('handles square root of negative values', () => {
+      expect(calculate(-9, '√', null)).toBe('Error: Cannot calculate square root of negative number');
+    });
+  });
+
   describe('Error Handling', () => {
     test('handles invalid number input', () => {
       expect(calculate('abc', '+', 5)).toBe('Error: Invalid number input');
@@ -230,8 +298,6 @@ describe('Calculator - calculate() Function Integration Tests', () => {
     });
 
     test('handles invalid operator', () => {
-      expect(calculate(5, '%', 2)).toContain('Error: Invalid operator');
-      expect(calculate(10, '^', 2)).toContain('Error: Invalid operator');
       expect(calculate(8, '&', 2)).toContain('Error: Invalid operator');
     });
 
